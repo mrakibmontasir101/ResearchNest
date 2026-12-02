@@ -1,0 +1,31 @@
+# Render.com Blueprint: free web service (Docker) + free PostgreSQL database.
+databases:
+  - name: researchnest-db
+    plan: free
+    databaseName: researchnest
+    user: researchnest
+
+services:
+  - type: web
+    name: researchnest
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: researchnest-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: DJANGO_SUPERUSER_USERNAME
+        value: admin
+      - key: DJANGO_SUPERUSER_EMAIL
+        sync: false
+      - key: DJANGO_SUPERUSER_PASSWORD
+        sync: false
+      - key: OPENALEX_MAILTO
+        sync: false

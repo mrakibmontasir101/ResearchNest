@@ -76,9 +76,9 @@ The architecture decision (modular monolith) is explained in [ADR-001](design/ar
 | Backend | Python, Django 5, Django REST Framework, PostgreSQL | [implementation/code/backend/README.md](implementation/code/backend/README.md) |
 | Data source | OpenAlex API (free, open scholarly data) | |
 
-### Quick start
+### Quick start (Windows)
 
-Backend (Windows):
+Backend, in the first terminal:
 
 ```
 cd implementation\code\backend
@@ -87,10 +87,12 @@ venv\Scripts\activate
 pip install -r requirements.txt
 copy .env.example .env
 python manage.py migrate
+python manage.py createsuperuser
+python manage.py import_openalex
 python manage.py runserver
 ```
 
-Frontend (in a second terminal):
+Frontend, in a second terminal:
 
 ```
 cd implementation\code\frontend
@@ -98,6 +100,20 @@ npm install
 npm run dev
 ```
 
-The frontend runs at http://localhost:5173 and the backend health check is at http://localhost:8000/api/health.
+Open http://localhost:5173. Edit `.env` with your own database password before running `migrate`. Never commit `.env`.
 
-Edit `.env` with your own database password before running `migrate`. Never commit `.env`.
+### Tests
+
+```
+cd implementation\code\backend
+python manage.py test
+```
+
+### Deployment (cloud)
+
+The app is deployed on Render.com (free plan) as one Docker container plus a managed PostgreSQL database:
+
+- `Dockerfile` builds the React app, then runs it together with Django and gunicorn.
+- `render.yaml` is the Render Blueprint (web service + database + environment variables).
+- `implementation/code/backend/start.sh` runs database migrations, creates the first administrator, loads OpenAlex data on the first start, and starts the server.
+- Render checks `/api/health` to confirm the app is running.

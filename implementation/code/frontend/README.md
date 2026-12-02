@@ -1,19 +1,18 @@
 # ResearchNest frontend
 
-React + TypeScript + Vite + Tailwind CSS.
+React 18 + TypeScript + Vite + Tailwind CSS. All data comes from the Django API under `/api`.
 
-## Run
+## Run locally
+
+Start the Django backend first (port 8000), then in a second terminal:
+
 ```
-cd src/frontend
+cd implementation\code\frontend
 npm install
 npm run dev
 ```
-Open http://localhost:5173. Do not open `index.html` directly; it only works through Vite.
 
-The app runs in **demo mode** with fictional data until the backend is connected. To connect it, copy `.env.example` to `.env` and set:
-```
-VITE_API_BASE_URL=http://127.0.0.1:8000/api
-VITE_DEMO_MODE=false
-```
+Open http://localhost:5173. Vite forwards every `/api` request to Django, so sessions and CSRF work
+exactly as in production.
 
-API notes: [plans/architecture/frontend-api-integration.md](../../plans/architecture/frontend-api-integration.md)
+`npm run build` creates `dist/`, which Django serves in production (see the root `Dockerfile`).

@@ -1,0 +1,11 @@
+**/.env
+**/venv
+**/node_modules
+**/dist
+**/__pycache__
+**/staticfiles
+**/*.sqlite3
+.git
+planning
+analysis
+design

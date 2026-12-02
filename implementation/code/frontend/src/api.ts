@@ -5,7 +5,7 @@
  * boundary for the later integration; never put API keys or server secrets here.
  */
 const configuredBase = (import.meta.env.VITE_API_BASE_URL || '').trim();
-const BASE = configuredBase.replace(/\/$/, '');
+const BASE = (configuredBase || '/api').replace(/\/$/, '');
 export const DEMO_MODE = import.meta.env.VITE_DEMO_MODE !== 'false' || !BASE;
 
 export class ApiError extends Error {
