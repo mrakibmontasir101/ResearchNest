@@ -8,4 +8,4 @@ if [ -n "$DJANGO_SUPERUSER_EMAIL" ] && [ -n "$DJANGO_SUPERUSER_PASSWORD" ]; then
 fi
 # First start only: load real professors and papers from OpenAlex in the background.
 python manage.py import_openalex --if-empty &
-exec gunicorn config.wsgi:application --bind "0.0.0.0:${PORT:-8000}" --workers 2 --timeout 180 --access-logfile -
+exec gunicorn config.wsgi:application --bind "0.0.0.0:${PORT:-8000}" --workers 1 --threads 8 --timeout 180 --access-logfile -

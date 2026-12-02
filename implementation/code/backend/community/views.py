@@ -82,7 +82,9 @@ def upvote(request, answer_id):
 
 
 def set_hidden(target_type, target_id, hidden):
-    from social.models import DirectMessage, Post
+    from config.records import clear_records_cache
+    from social.models import Post
+    clear_records_cache()
     if target_type == 'post':
         Post.objects.filter(id=target_id).update(hidden=hidden)
     elif target_type == 'answer':

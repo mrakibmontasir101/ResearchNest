@@ -201,4 +201,6 @@ def run_import(keywords=None, countries=None, per_keyword=25, user=None):
     job.summary = (job.summary or 'Scoped records refreshed successfully.').strip()
     job.finished_at = timezone.now()
     job.save()
+    from config.records import clear_records_cache
+    clear_records_cache()
     return job
