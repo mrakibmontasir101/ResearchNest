@@ -11,7 +11,7 @@ Course project for **Master Software Design II**, Dongshin University.
 
 ## Repository structure
 
-The repository follows the four phases of the systems development life cycle (SDLC) described in Dennis, Wixom and Roth, *Systems Analysis and Design*: planning, analysis, design and implementation.
+The repository follows the four phases of the systems development life cycle (SDLC) in Dennis, Wixom and Roth, *Systems Analysis and Design*, 8th edition (Wiley): Part 1 Planning, Part 2 Analysis, Part 3 Design and Part 4 Implementation. Each folder holds the deliverables of the matching part of the book.
 
 ```
 ResearchNest/
@@ -22,17 +22,17 @@ ResearchNest/
 │   ├── Staffing_Plan_and_RACI_Matrix.pdf
 │   ├── Risk_Management_Plan.pdf
 │   └── team-roles.md
-├── analysis/                  Phase 2: Analysis
-│   ├── srs/                   Software Requirements Specification, feature list
-│   └── rtm/                   Requirements Traceability Matrix, requirements coverage
-├── design/                    Phase 3: Design
-│   ├── context-diagram/
-│   ├── use-case/              Use case diagram and use case descriptions
-│   ├── sequence/              Sequence diagrams for four key flows
-│   ├── class-diagram/
-│   ├── er-diagram/            ER diagram and database schema
-│   ├── architecture/          System and deployment architecture, ADR, API, capacity, cloud-native checklist
-│   └── ui-screens/            Screens of the user interface
+├── analysis/                  Phase 2: Analysis (book chapters 3-5)
+│   ├── srs/                   Requirements definition: Software Requirements Specification, feature list (ch. 3)
+│   ├── rtm/                   Requirements Traceability Matrix, requirements coverage (ch. 3)
+│   ├── use-case/              Use case diagram and use case descriptions (ch. 4)
+│   ├── context-diagram/       Context diagram, the top-level data flow diagram (ch. 4)
+│   └── er-diagram/            Entity relationship diagram and data model (ch. 5)
+├── design/                    Phase 3: Design (book chapters 6-10)
+│   ├── architecture/          Architecture design: system and deployment architecture, ADR, API, capacity, cloud-native checklist (ch. 7)
+│   ├── ui-screens/            User interface design (ch. 8)
+│   ├── class-diagram/         Program design: classes of the Django modules (ch. 9)
+│   └── sequence/              Program design: sequence diagrams for four key flows (ch. 9)
 └── implementation/            Phase 4: Implementation
     ├── code/
     │   ├── frontend/          React + TypeScript + Vite + Tailwind CSS
@@ -53,15 +53,15 @@ ResearchNest/
 - [Software Requirements Specification (PDF)](analysis/srs/ResearchNest_SRS.pdf)
 - [Requirements Traceability Matrix (PDF)](analysis/rtm/ResearchNest_RTM.pdf)
 - [Feature list](analysis/srs/features-list.md)
+- [Use case diagram](analysis/use-case/use-case-diagram.png) and [use case descriptions](analysis/use-case/use-case-descriptions.md)
+- [Context diagram](analysis/context-diagram/context-diagram.png)
+- [ER diagram](analysis/er-diagram/er-diagram.png) and [data model](analysis/er-diagram/schema.md)
 
 ## Design phase
 
 | Diagram | File |
 |---|---|
-| Context diagram | [context-diagram.png](design/context-diagram/context-diagram.png) |
-| Use case diagram | [use-case-diagram.png](design/use-case/use-case-diagram.png) |
 | Class diagram | [class-diagram.png](design/class-diagram/class-diagram.png) |
-| ER diagram | [er-diagram.png](design/er-diagram/er-diagram.png) |
 | Sequence diagrams | [design/sequence](design/sequence) |
 | System architecture | [system-architecture.png](design/architecture/system-architecture.png) |
 | Deployment architecture | [deployment-architecture.png](design/architecture/deployment-architecture.png) |
