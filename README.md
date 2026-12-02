@@ -1,45 +1,103 @@
 # ResearchNest
 
-**A web-based application that helps prospective Master's and PhD students find research topics, professors, labs, universities, and open positions, and track their applications.**
+A web-based application that helps prospective Master's and PhD students find professors, labs and papers, learn from community knowledge, and track their graduate applications.
 
 Course project for **Master Software Design II**, Dongshin University.
-Team: **S M Mahamudul Haque** (frontend) and **Montasir Mahmud Rakib** (backend).
 
-## Folder structure
+| Team member | Student ID | Main roles |
+|---|---|---|
+| Montasir Mahmud Rakib | 2677504 | Project manager, architect and database designer, backend developer |
+| S M Mahamudul Haque | 2677527 | Systems analyst, frontend and UI developer |
 
-```text
+## Repository structure
+
+The repository follows the four phases of the systems development life cycle (SDLC) described in Dennis, Wixom and Roth, *Systems Analysis and Design*: planning, analysis, design and implementation.
+
+```
 ResearchNest/
-├── plans/                  All project documents
-│   ├── srs/                Software Requirements Specification
-│   ├── rtm/                Requirements Traceability Matrix and test plan
-│   ├── usecase/            Use case descriptions
-│   ├── architecture/       Architecture decisions, cloud, capacity, API, database schema
-│   ├── img/                All diagrams and UI screenshots
-│   ├── pdf/                PDF copies of the documents
-│   └── project-management/ Team roles
-└── src/                    All code
-    ├── frontend/           React + TypeScript + Vite + Tailwind CSS
-    └── backend/            Python + Django REST Framework + PostgreSQL
+├── planning/                  Phase 1: Planning
+│   ├── System_Request.pdf
+│   ├── Feasibility_Study.pdf
+│   ├── Work_Plan_and_Gantt_Chart.pdf
+│   ├── Staffing_Plan_and_RACI_Matrix.pdf
+│   ├── Risk_Management_Plan.pdf
+│   └── team-roles.md
+├── analysis/                  Phase 2: Analysis
+│   ├── srs/                   Software Requirements Specification, feature list
+│   └── rtm/                   Requirements Traceability Matrix, requirements coverage
+├── design/                    Phase 3: Design
+│   ├── context-diagram/
+│   ├── use-case/              Use case diagram and use case descriptions
+│   ├── sequence/              Sequence diagrams for four key flows
+│   ├── class-diagram/
+│   ├── er-diagram/            ER diagram and database schema
+│   ├── architecture/          System and deployment architecture, ADR, API, capacity, cloud-native checklist
+│   └── ui-screens/            Screens of the user interface
+└── implementation/            Phase 4: Implementation
+    ├── code/
+    │   ├── frontend/          React + TypeScript + Vite + Tailwind CSS
+    │   └── backend/           Django + Django REST Framework + PostgreSQL
+    └── tests/                 Test plan
 ```
 
-See [plans/README.md](plans/README.md) for a guide to every document.
+## Planning phase
 
-## Architecture
+- [System Request](planning/System_Request.pdf)
+- [Feasibility Study](planning/Feasibility_Study.pdf)
+- [Work Plan and Gantt Chart](planning/Work_Plan_and_Gantt_Chart.pdf)
+- [Staffing Plan and RACI Matrix](planning/Staffing_Plan_and_RACI_Matrix.pdf)
+- [Risk Management Plan](planning/Risk_Management_Plan.pdf)
 
-ResearchNest is a **modular monolith** ([why](plans/architecture/ADR-001-modular-monolith.md)): one Django backend divided into modules for accounts, academic data, claims, community editing, applications, social features, notifications, and imports. The React frontend calls the backend's JSON API, data is stored in PostgreSQL, and academic data is imported from the OpenAlex API. The system is designed to run on a cloud platform ([deployment diagram](plans/img/deployment-architecture.png)).
+## Analysis phase
 
-## How to run
+- [Software Requirements Specification (PDF)](analysis/srs/ResearchNest_SRS.pdf)
+- [Requirements Traceability Matrix (PDF)](analysis/rtm/ResearchNest_RTM.pdf)
+- [Feature list](analysis/srs/features-list.md)
 
-| Part | Instructions |
-| --- | --- |
-| Frontend | [src/frontend/README.md](src/frontend/README.md) |
-| Backend | [src/backend/README.md](src/backend/README.md) |
+## Design phase
 
-## Status
+| Diagram | File |
+|---|---|
+| Context diagram | [context-diagram.png](design/context-diagram/context-diagram.png) |
+| Use case diagram | [use-case-diagram.png](design/use-case/use-case-diagram.png) |
+| Class diagram | [class-diagram.png](design/class-diagram/class-diagram.png) |
+| ER diagram | [er-diagram.png](design/er-diagram/er-diagram.png) |
+| Sequence diagrams | [design/sequence](design/sequence) |
+| System architecture | [system-architecture.png](design/architecture/system-architecture.png) |
+| Deployment architecture | [deployment-architecture.png](design/architecture/deployment-architecture.png) |
 
-| Part | Status |
-| --- | --- |
-| Requirements (SRS, RTM) | Complete |
-| Frontend | Prototype of all screens on demo data |
-| Backend | Skeleton: modules, PostgreSQL connection, health check, admin |
-| Frontend-backend connection | Not started |
+The architecture decision (modular monolith) is explained in [ADR-001](design/architecture/ADR-001-modular-monolith.md).
+
+## Implementation phase
+
+| Part | Technology | Setup guide |
+|---|---|---|
+| Frontend | React, TypeScript, Vite, Tailwind CSS | [implementation/code/frontend/README.md](implementation/code/frontend/README.md) |
+| Backend | Python, Django 5, Django REST Framework, PostgreSQL | [implementation/code/backend/README.md](implementation/code/backend/README.md) |
+| Data source | OpenAlex API (free, open scholarly data) | |
+
+### Quick start
+
+Backend (Windows):
+
+```
+cd implementation\code\backend
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+copy .env.example .env
+python manage.py migrate
+python manage.py runserver
+```
+
+Frontend (in a second terminal):
+
+```
+cd implementation\code\frontend
+npm install
+npm run dev
+```
+
+The frontend runs at http://localhost:5173 and the backend health check is at http://localhost:8000/api/health.
+
+Edit `.env` with your own database password before running `migrate`. Never commit `.env`.
