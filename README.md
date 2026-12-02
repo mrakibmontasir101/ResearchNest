@@ -4,6 +4,8 @@ A web-based application that helps prospective Master's and PhD students find pr
 
 Course project for **Master Software Design II**, Dongshin University.
 
+**Live application:** https://researchnest-v677.onrender.com (free hosting: the first visit after a quiet period takes about a minute to wake up)
+
 | Team member | Student ID | Main roles |
 |---|---|---|
 | Montasir Mahmud Rakib | 2677504 | Project manager, architect and database designer, backend developer |
@@ -55,7 +57,7 @@ ResearchNest/
 - [Feature list](analysis/srs/features-list.md)
 - [Use case diagram](analysis/use-case/use-case-diagram.png) and [use case descriptions](analysis/use-case/use-case-descriptions.md)
 - [Context diagram](analysis/context-diagram/context-diagram.png)
-- [ER diagram](analysis/er-diagram/er-diagram.png) and [data model](analysis/er-diagram/schema.md)
+- [ER diagram](analysis/er-diagram/er-diagram.png) (generated from the final Django models, crow's foot notation) and [data model](analysis/er-diagram/schema.md)
 
 ## Design phase
 
