@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ResearchNest: find your research supervisor</title>
+<meta name="description" content="ResearchNest helps prospective Master's and PhD students find professors, labs and papers, see why each one matches their interests, and track their applications.">
+<style>
+  :root { --ink:#1a1a1a; --muted:#555; --line:#e3e3e3; --accent:#1f3a5f; --soft:#f6f7f9; }
+  * { box-sizing:border-box; }
+  body { margin:0; color:var(--ink); background:#fff; font:17px/1.6 -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  h1, h2, h3 { font-family:"Times New Roman", Times, serif; font-weight:700; line-height:1.2; margin:0 0 .5em; }
+  a { color:var(--accent); }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 24px; }
+  header.top { border-bottom:1px solid var(--line); }
+  header.top .wrap { display:flex; align-items:center; justify-content:space-between; height:64px; }
+  .brand { font-family:"Times New Roman", serif; font-size:22px; font-weight:700; color:var(--ink); text-decoration:none; }
+  nav a { margin-left:22px; color:var(--muted); text-decoration:none; font-size:15px; }
+  nav a:hover { color:var(--accent); }
+  .hero { padding:72px 0 40px; text-align:center; }
+  .hero h1 { font-size:46px; max-width:820px; margin:0 auto .4em; }
+  .hero p { font-size:19px; color:var(--muted); max-width:700px; margin:0 auto 28px; }
+  .btn { display:inline-block; padding:12px 22px; border-radius:6px; text-decoration:none; font-weight:600; font-size:16px; margin:4px 6px; }
+  .btn.primary { background:var(--accent); color:#fff; }
+  .btn.secondary { border:1px solid var(--accent); color:var(--accent); }
+  .note { font-size:14px; color:var(--muted); margin-top:14px; }
+  .shot { display:block; width:100%; border:1px solid var(--line); border-radius:8px; box-shadow:0 2px 12px rgba(0,0,0,.06); }
+  .hero .shot { margin-top:40px; }
+  section { padding:56px 0; }
+  section.alt { background:var(--soft); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  section h2 { font-size:32px; text-align:center; }
+  .lead { text-align:center; color:var(--muted); max-width:720px; margin:0 auto 36px; }
+  .grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:20px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:22px; }
+  .card h3 { font-size:20px; }
+  .card p { margin:0; color:var(--muted); font-size:15.5px; }
+  .steps { counter-reset:s; display:grid; grid-template-columns:repeat(4, 1fr); gap:20px; }
+  .steps div { counter-increment:s; }
+  .steps div::before { content:counter(s); display:inline-block; width:34px; height:34px; line-height:34px; text-align:center; border-radius:50%; background:var(--accent); color:#fff; font-weight:700; margin-bottom:10px; }
+  .steps h3 { font-size:19px; }
+  .steps p { margin:0; color:var(--muted); font-size:15.5px; }
+  .pair { display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+  .pair figure { margin:0; }
+  figcaption { font-size:14px; color:var(--muted); text-align:center; margin-top:8px; }
+  table { width:100%; border-collapse:collapse; font-size:15.5px; }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { width:28%; font-weight:600; }
+  .team { display:flex; gap:20px; justify-content:center; flex-wrap:wrap; }
+  .team .card { min-width:260px; text-align:center; }
+  footer { border-top:1px solid var(--line); padding:28px 0; color:var(--muted); font-size:14px; text-align:center; }
+  @media (max-width:860px) {
+    .grid, .steps, .pair { grid-template-columns:1fr; }
+    .hero h1 { font-size:34px; }
+    nav { display:none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">ResearchNest</a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#screens">Screens</a>
+      <a href="#tech">Technology</a>
+      <a href="#team">Team</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap hero">
+  <h1>Find the right research supervisor, and keep your applications on track</h1>
+  <p>ResearchNest helps prospective Master's and PhD students discover professors, labs, universities and papers that match their research interests, see why each one matches, and manage every application in one private place.</p>
+  <a class="btn primary" href="https://researchnest-v677.onrender.com">Open ResearchNest</a>
+  <a class="btn secondary" href="https://github.com/mrakibmontasir101/ResearchNest">View on GitHub</a>
+  <div class="note">The app runs on a free server. If it has been idle, the first load can take about a minute.</div>
+  <img class="shot" src="img/discover-live.jpg" alt="Research discovery page of the live ResearchNest app showing professors imported from OpenAlex">
+</div>
+
+<section id="features" class="alt">
+  <div class="wrap">
+    <h2>What you can do</h2>
+    <p class="lead">Finding a supervisor usually means searching many university pages, publication databases and notes. ResearchNest brings these steps together.</p>
+    <div class="grid">
+      <div class="card"><h3>Search by research interest</h3><p>Search professors, labs, universities, papers and open positions, and filter by country, recruiting status and degree.</p></div>
+      <div class="card"><h3>Explainable match score</h3><p>Every result shows a score and the reason, for example "Matches your interests: Federated learning".</p></div>
+      <div class="card"><h3>Real academic data</h3><p>Professor, university and paper records are imported from OpenAlex, a free and open index of scholarly work.</p></div>
+      <div class="card"><h3>Private application tracker</h3><p>Save professors, compare them side by side, and track status, notes, tasks and deadlines. Only you can see it.</p></div>
+      <div class="card"><h3>Ask the lab</h3><p>Ask questions on a lab page. Only verified members of that lab can answer.</p></div>
+      <div class="card"><h3>Trustworthy information</h3><p>Each profile shows where its data came from. Corrections need a source and are reviewed, and professors can claim their own profiles.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="lead">Four simple steps from a research idea to an organised application list.</p>
+    <div class="steps">
+      <div><h3>Create a profile</h3><p>Sign up and add your research interests, target degree and countries.</p></div>
+      <div><h3>Discover matches</h3><p>Search and filter. Results are ranked by how well they match your interests.</p></div>
+      <div><h3>Shortlist and compare</h3><p>Save professors, read their recent papers and compare up to three at once.</p></div>
+      <div><h3>Track applications</h3><p>Record emails, replies and deadlines, and get reminders before tasks are due.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="screens" class="alt">
+  <div class="wrap">
+    <h2>Screens</h2>
+    <p class="lead">A clean workspace with one task on each page.</p>
+    <div class="pair">
+      <figure><img class="shot" src="img/overview.jpg" alt="Overview screen"><figcaption>Overview</figcaption></figure>
+      <figure><img class="shot" src="img/shortlist.jpg" alt="Shortlist screen"><figcaption>Shortlist</figcaption></figure>
+      <figure><img class="shot" src="img/community-edits.jpg" alt="Community edits screen"><figcaption>Community edits</figcaption></figure>
+      <figure><img class="shot" src="img/moderation.jpg" alt="Moderation centre screen"><figcaption>Moderation centre</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="tech">
+  <div class="wrap">
+    <h2>Technology</h2>
+    <p class="lead">A modular monolith: one deployable application, organised into eight backend modules.</p>
+    <img class="shot" src="img/architecture.jpg" alt="Software architecture of ResearchNest" style="margin-bottom:28px">
+    <table>
+      <tr><th>Frontend</th><td>React, TypeScript, Vite, Tailwind CSS</td></tr>
+      <tr><th>Backend</th><td>Python, Django, Django REST Framework (8 modules, about 40 API endpoints)</td></tr>
+      <tr><th>Database</th><td>PostgreSQL</td></tr>
+      <tr><th>Academic data</th><td>OpenAlex REST API</td></tr>
+      <tr><th>Deployment</th><td>Docker container on Render.com, automatic deploy from GitHub</td></tr>
+      <tr><th>Testing</th><td>Automated end-to-end tests, Playwright browser test, load test on the live server</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="team" class="alt">
+  <div class="wrap">
+    <h2>Team</h2>
+    <p class="lead">Built as the final project for Master Software Design II, Department of Software Convergence, Dongshin University.</p>
+    <div class="team">
+      <div class="card"><h3>Montasir Mahmud Rakib</h3><p>Project manager, architecture, backend and deployment</p></div>
+      <div class="card"><h3>S M Mahamudul Haque</h3><p>Requirements analysis, UI design and frontend</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    ResearchNest, 2026 &middot;
+    <a href="https://researchnest-v677.onrender.com">Live app</a> &middot;
+    <a href="https://github.com/mrakibmontasir101/ResearchNest">Source code</a> &middot;
+    Academic data from <a href="https://openalex.org">OpenAlex</a>
+  </div>
+</footer>
+
+</body>
+</html>
